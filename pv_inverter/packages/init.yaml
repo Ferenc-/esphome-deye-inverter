@@ -45,15 +45,20 @@ ota:
   - platform: esphome
     password: ${ota_password}
 
-wifi:
-  ssid: ${wifi_ssid}
-  password: ${wifi_password}
+wifi: !remove
+captive_portal: !remove
 
-  ap:
-    ssid: "${friendly_name} Fallback Hotspot"
-    password: ${fallback_password}
-
-captive_portal:
+ethernet:
+  type: LAN8720
+  mdc_pin: GPIO23
+  mdio_pin: GPIO18
+  clk_mode: GPIO17_OUT
+  phy_addr: 0
+  power_pin: GPIO5
+  manual_ip:
+    static_ip: 10.0.2.234
+    gateway: 10.0.2.1
+    subnet: 255.255.255.0
 
 uart:
   id: modbus_uart
